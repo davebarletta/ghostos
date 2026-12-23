@@ -1,0 +1,15 @@
+format = "[╭─](green)$os$directory$git_branch$nodejs\n[╰─](green)$character"
+palette = "ghost"
+[palettes.ghost]
+ghost_green = "#39ff14"
+[character]
+success_symbol = "[👻](green)"
+error_symbol = "[💀](red)"
+[directory]
+style = "cyan bold"
+truncation_length = 3
+[git_branch]
+symbol = " "
+style = "purple bold"
+[nodejs]
+symbol = " "

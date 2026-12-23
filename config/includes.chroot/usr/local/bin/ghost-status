@@ -1,0 +1,11 @@
+#!/bin/bash
+GRN='\033[38;2;57;255;20m'; RST='\033[0m'; BLD='\033[1m'
+echo -e "${GRN}${BLD}╔══════════════ 👻 GHOST STATUS ══════════════╗${RST}"
+echo -e "${GRN}$(uname -n) · GhostOS 2.0 Spectre${RST}"
+echo -e "──────────────────────────────────────────"
+echo -e "${GRN}Tailscale:${RST} $(tailscale status --self 2>/dev/null | head -1 || echo 'not connected')"
+echo -e "${GRN}WireGuard:${RST} $(sudo wg show 2>/dev/null | grep 'interface:' || echo 'not running')"
+echo -e "${GRN}Node.js:${RST}   $(node --version 2>/dev/null || echo 'not installed')"
+echo -e "${GRN}Wrangler:${RST}  $(wrangler --version 2>/dev/null | head -1 || echo 'not installed')"
+echo -e "${GRN}ADB:${RST}       $(adb devices 2>/dev/null | tail -1 || echo 'not connected')"
+echo -e "${GRN}${BLD}╚══════════════════════════════════════════╝${RST}"

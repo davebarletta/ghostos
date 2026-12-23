@@ -1,0 +1,152 @@
+# ╔══════════════════════════════════════════════════╗
+# ║          GhostOS 2.0 — i3 Config 👻             ║
+# ╚══════════════════════════════════════════════════╝
+
+set $mod Mod4
+set $ghost_green #39ff14
+set $ghost_navy  #0f1a3d
+set $ghost_dark  #000000
+set $ghost_dim   #1a1a1a
+set $ghost_purp  #BB86FC
+set $ghost_teal  #03DAC6
+
+# Font
+font pango:JetBrains Mono Bold 10
+
+# Window borders
+default_border pixel 2
+default_floating_border pixel 2
+hide_edge_borders smart
+
+# Colors:          border        bg            text          indicator     child_border
+client.focused     $ghost_green  $ghost_dark   $ghost_green  $ghost_purp   $ghost_green
+client.unfocused   $ghost_dim    $ghost_dark   #666666       $ghost_dim    $ghost_dim
+client.urgent      #ff5555       $ghost_dark   #ffffff       #ff5555       #ff5555
+
+# Gaps
+gaps inner 6
+gaps outer 3
+smart_gaps on
+
+# Workspaces (named for David's workflow)
+set $ws1  "1:code"
+set $ws2  "2:web"
+set $ws3  "3:term"
+set $ws4  "4:remote"
+set $ws5  "5:comms"
+set $ws6  "6:cf"
+set $ws7  "7:android"
+set $ws8  "8:retro"
+set $ws9  "9:mon"
+set $ws10 "10:👻"
+
+# Switch workspaces
+bindsym $mod+1 workspace $ws1
+bindsym $mod+2 workspace $ws2
+bindsym $mod+3 workspace $ws3
+bindsym $mod+4 workspace $ws4
+bindsym $mod+5 workspace $ws5
+bindsym $mod+6 workspace $ws6
+bindsym $mod+7 workspace $ws7
+bindsym $mod+8 workspace $ws8
+bindsym $mod+9 workspace $ws9
+bindsym $mod+0 workspace $ws10
+
+# Move window to workspace
+bindsym $mod+Shift+1 move container to workspace $ws1
+bindsym $mod+Shift+2 move container to workspace $ws2
+bindsym $mod+Shift+3 move container to workspace $ws3
+bindsym $mod+Shift+4 move container to workspace $ws4
+bindsym $mod+Shift+5 move container to workspace $ws5
+bindsym $mod+Shift+6 move container to workspace $ws6
+bindsym $mod+Shift+7 move container to workspace $ws7
+bindsym $mod+Shift+8 move container to workspace $ws8
+bindsym $mod+Shift+9 move container to workspace $ws9
+bindsym $mod+Shift+0 move container to workspace $ws10
+
+# App assignments
+assign [class="code-oss"] $ws1
+assign [class="Brave-browser"] $ws2
+assign [class="firefox"] $ws2
+assign [class="Alacritty"] $ws3
+assign [class="remmina"] $ws4
+assign [class="org.remmina.Remmina"] $ws4
+assign [class="TelegramDesktop"] $ws5
+assign [class="RetroArch"] $ws8
+assign [class="btop"] $ws9
+
+# Terminal
+bindsym $mod+t exec alacritty
+bindsym $mod+Return exec alacritty
+
+# App launcher (Rofi)
+bindsym $mod+d exec --no-startup-id rofi -show drun -theme ~/.config/rofi/ghost.rasi
+
+# Browser
+bindsym $mod+b exec brave-browser 2>/dev/null || firefox
+
+# File manager
+bindsym $mod+e exec thunar
+
+# Screenshot
+bindsym Print exec maim ~/Pictures/screenshot-$(date +%Y%m%d-%H%M%S).png
+bindsym $mod+Print exec maim -s ~/Pictures/screenshot-$(date +%Y%m%d-%H%M%S).png
+
+# Focus (vim-style)
+bindsym $mod+h focus left
+bindsym $mod+j focus down
+bindsym $mod+k focus up
+bindsym $mod+l focus right
+
+# Move (vim-style)
+bindsym $mod+Shift+h move left
+bindsym $mod+Shift+j move down
+bindsym $mod+Shift+k move up
+bindsym $mod+Shift+l move right
+
+# Resize
+mode "resize" {
+  bindsym h resize shrink width 10 px
+  bindsym j resize grow height 10 px
+  bindsym k resize shrink height 10 px
+  bindsym l resize grow width 10 px
+  bindsym Return mode "default"
+  bindsym Escape mode "default"
+}
+bindsym $mod+r mode "resize"
+
+# Layout
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+a layout toggle split
+bindsym $mod+f fullscreen toggle
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+space focus mode_toggle
+bindsym $mod+p focus parent
+
+# Kill window
+bindsym $mod+q kill
+
+# i3 control
+bindsym $mod+Shift+c reload
+bindsym $mod+Shift+r restart
+bindsym $mod+Shift+e exec i3-nagbar -t warning -m "Exit GhostOS?" -b "Yes" "i3-msg exit"
+
+# Ghost commands
+bindsym $mod+g exec alacritty -e bash -c "ghost-status; exec bash"
+bindsym $mod+Shift+p exec alacritty -e bash -c "adb connect 10.0.0.4; adb devices; exec bash"
+
+# Volume
+bindsym XF86AudioRaiseVolume exec pactl set-sink-volume @DEFAULT_SINK@ +5%
+bindsym XF86AudioLowerVolume exec pactl set-sink-volume @DEFAULT_SINK@ -5%
+bindsym XF86AudioMute exec pactl set-sink-mute @DEFAULT_SINK@ toggle
+
+# Autostart
+exec --no-startup-id picom --config ~/.config/picom/picom.conf -b
+exec --no-startup-id feh --bg-fill /usr/share/ghostos/wallpaper.png
+exec --no-startup-id polybar ghost &
+exec --no-startup-id nm-applet &
+exec --no-startup-id dunst &
+exec --no-startup-id xss-lock -- i3lock -c 000000 &
+exec --no-startup-id xset s 600 &
+exec_always --no-startup-id alacritty

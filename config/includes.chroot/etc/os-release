@@ -1,0 +1,10 @@
+NAME="GhostOS"
+VERSION="2.0 Spectre"
+ID=ghostos
+ID_LIKE=debian
+PRETTY_NAME="GhostOS 2.0 Spectre"
+VERSION_ID="2.0"
+HOME_URL="https://github.com/davidbarletta-caylent/ghostos"
+SUPPORT_URL="https://t.me/dbarletta"
+BUG_REPORT_URL="https://github.com/davidbarletta-caylent/ghostos/issues"
+ANSI_COLOR="1;32"

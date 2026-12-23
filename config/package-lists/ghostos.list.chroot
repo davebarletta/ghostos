@@ -1,0 +1,77 @@
+# Base system
+systemd-sysv
+network-manager
+network-manager-gnome
+pulseaudio
+pavucontrol
+blueman
+upower
+
+# Display + compositor
+xorg
+lightdm
+lightdm-gtk-greeter
+picom
+feh
+xss-lock
+i2c-tools
+
+# Window manager + bar
+i3-wm
+i3lock
+i3status
+polybar
+dunst
+rofi
+
+# Terminal + shell
+alacritty
+zsh
+zsh-syntax-highlighting
+zsh-autosuggestions
+fonts-jetbrains-mono
+fonts-noto-color-emoji
+
+# Dev tools
+git
+curl
+wget
+jq
+unzip
+build-essential
+python3
+python3-pip
+nodejs
+npm
+
+# File manager + utilities
+thunar
+gvfs
+xdg-user-dirs
+maim
+xclip
+xdotool
+imagemagick
+
+# Multimedia
+vlc
+mpv
+
+# Network/security
+wireguard
+wireguard-tools
+openssh-client
+nmap
+curl
+wget
+
+# Android / ADB
+android-tools-adb
+
+# Fun
+neofetch
+fastfetch
+cmatrix
+figlet
+lolcat
+btop
