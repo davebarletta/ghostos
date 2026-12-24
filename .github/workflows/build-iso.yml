@@ -30,21 +30,22 @@ jobs:
               cp -r /workspace/config .
               cp -r /workspace/auto .
               bash auto/config
-              lb build 2>&1 | tee /workspace/build.log
+              lb build
               ls -lh *.iso
+              # Rename and fix ownership so host runner can access it
+              mv live-image-amd64.hybrid.iso /workspace/ghostos-2.0-spectre-amd64.iso
+              chown \$(stat -c '%u:%g' /workspace) /workspace/ghostos-2.0-spectre-amd64.iso
+              echo 'ISO ready:'
+              ls -lh /workspace/ghostos-2.0-spectre-amd64.iso
             "
 
-      - name: Rename ISO
-        run: |
-          cd ghostos-build 2>/dev/null || true
-          mv live-image-amd64.hybrid.iso ghostos-2.0-spectre-amd64.iso 2>/dev/null || \
-          find . -name "*.iso" -exec mv {} ghostos-2.0-spectre-amd64.iso \; 2>/dev/null || true
-          ls -lh ghostos-2.0-spectre-amd64.iso 2>/dev/null || (echo "Build failed:"; tail -50 build.log; exit 1)
+      - name: Verify ISO
+        run: ls -lh ghostos-2.0-spectre-amd64.iso
 
       - name: Upload ISO
         uses: actions/upload-artifact@v4
         with:
           name: ghostos-2.0-spectre-amd64
-          path: ghostos-build/ghostos-2.0-spectre-amd64.iso
+          path: ghostos-2.0-spectre-amd64.iso
           retention-days: 14
           compression-level: 0
