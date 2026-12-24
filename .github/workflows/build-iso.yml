@@ -14,34 +14,34 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install live-build + tools
+      - name: Build ISO inside Debian Bookworm container
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y live-build debootstrap squashfs-tools xorriso \
-            syslinux syslinux-utils isolinux genisoimage grub-efi-amd64-bin \
-            grub-pc-bin mtools dosfstools
+          docker run --privileged --rm \
+            -v "${{ github.workspace }}:/workspace" \
+            debian:bookworm bash -c "
+              set -e
+              apt-get update -qq
+              apt-get install -y -qq live-build debian-archive-keyring \
+                grub-efi-amd64-bin grub-pc-bin squashfs-tools xorriso \
+                debootstrap syslinux syslinux-utils isolinux mtools dosfstools
 
-      - name: Configure live-build
-        run: |
-          mkdir -p ghostos-build && cd ghostos-build
-          cp -r ../config .
-          cp -r ../auto .
-          bash auto/config
-
-      - name: Build GhostOS ISO
-        run: |
-          cd ghostos-build
-          sudo lb build 2>&1 | tee build.log
-          ls -lh *.iso 2>/dev/null || (echo "Build failed:"; tail -50 build.log; exit 1)
+              mkdir -p /workspace/ghostos-build
+              cd /workspace/ghostos-build
+              cp -r /workspace/config .
+              cp -r /workspace/auto .
+              bash auto/config
+              lb build 2>&1 | tee /workspace/build.log
+              ls -lh *.iso
+            "
 
       - name: Rename ISO
         run: |
-          cd ghostos-build
+          cd ghostos-build 2>/dev/null || true
           mv live-image-amd64.hybrid.iso ghostos-2.0-spectre-amd64.iso 2>/dev/null || \
-          mv *.iso ghostos-2.0-spectre-amd64.iso 2>/dev/null || true
-          ls -lh ghostos-2.0-spectre-amd64.iso
+          find . -name "*.iso" -exec mv {} ghostos-2.0-spectre-amd64.iso \; 2>/dev/null || true
+          ls -lh ghostos-2.0-spectre-amd64.iso 2>/dev/null || (echo "Build failed:"; tail -50 build.log; exit 1)
 
-      - name: Upload ISO artifact
+      - name: Upload ISO
         uses: actions/upload-artifact@v4
         with:
           name: ghostos-2.0-spectre-amd64
